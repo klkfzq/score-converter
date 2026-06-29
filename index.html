@@ -1,0 +1,61 @@
+<style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 60px auto;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px 0;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    button {
+      cursor: pointer;
+      background: #333;
+      color: white;
+      border: none;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h1>成绩转换器</h1>
+  <p>示例：将 78.5 转换为 90，其他成绩按同比例转换。</p>
+
+  <label>原始基准分：</label>
+  <input type="number" id="oldBase" value="78.5">
+
+  <label>目标基准分：</label>
+  <input type="number" id="newBase" value="90">
+
+  <label>需要转换的分数：</label>
+  <input type="number" id="score" placeholder="请输入分数">
+
+  <button onclick="convertScore()">开始转换</button>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    function convertScore() {
+      const oldBase = parseFloat(document.getElementById("oldBase").value);
+      const newBase = parseFloat(document.getElementById("newBase").value);
+      const score = parseFloat(document.getElementById("score").value);
+
+      if (isNaN(oldBase) || isNaN(newBase) || isNaN(score) || oldBase === 0) {
+        document.getElementById("result").innerText = "请输入有效数字";
+        return;
+      }
+
+      const converted = score * newBase / oldBase;
+      document.getElementById("result").innerText = "转换后分数：" + converted.toFixed(2);
+    }
+  </script>
+</body>
+</html>
